@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SADISH: THE SUPREME MOGGER | सदिश: द मोगर</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Noto+Sans+Devanagari:wght@400;700;900&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #ffd700;
+            --gold-dark: #b8860b;
+            --bg: #070709;
+            --card-bg: #111116;
+            --neon-pink: #ff0055;
+            --neon-cyan: #00f0ff;
+            --text: #f4f4f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Space Grotesk', 'Noto Sans Devanagari', sans-serif;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(255, 215, 0, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(255, 0, 85, 0.08), transparent 25%);
+        }
+
+        /* Screen Shake Animation for Mogging */
+        @keyframes mogShake {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            15% { transform: translate(-8px, 6px) rotate(-1deg); }
+            30% { transform: translate(8px, -6px) rotate(1deg); }
+            45% { transform: translate(-6px, -4px) rotate(0deg); }
+            60% { transform: translate(6px, 4px) rotate(1deg); }
+            75% { transform: translate(-3px, 2px) rotate(-1deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        .shake-active {
+            animation: mogShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* Top Ticker Tape */
+        .ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+            color: #000;
+            font-weight: 900;
+            padding: 8px 0;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .ticker {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 22s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Navigation & Language Switcher */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(to right, #fff, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 3px;
+        }
+
+        .lang-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 22px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Space Grotesk', 'Noto Sans Devanagari', sans-serif;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+
+        .lang-btn:hover {
+            background: var(--gold);
+            color: #000;
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 5%;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 0, 85, 0.15);
+            border: 1px solid var(--neon-pink);
+            color: var(--neon-pink);
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            line-height: 1.05;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #ffd700 50%, #ff8c00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-sub {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #b8b8c4;
+            margin-bottom: 30px;
+        }
+
+        /* Interactive Mog Button */
+        .mog-action-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .mog-btn {
+            background: linear-gradient(45deg, #ffd700, #ffaa00);
+            color: #000;
+            border: none;
+            padding: 18px 32px;
+            font-size: 1.1rem;
+            font-weight: 900;
+            border-radius: 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.35);
+            transition: transform 0.15s, box-shadow 0.15s;
+            font-family: 'Space Grotesk', 'Noto Sans Devanagari', sans-serif;
+        }
+
+        .mog-btn:active {
+            transform: scale(0.95);
+        }
+
+        .faint-counter-box {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 20px;
+            border-radius: 12px;
+        }
+
+        .faint-counter-box span {
+            display: block;
+            font-size: 0.75rem;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        .faint-counter-box strong {
+            font-size: 1.5rem;
+            color: var(--neon-pink);
+        }
+
+        /* 3D Holographic Mogger Card */
+        .card-container {
+            perspective: 1000px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .mog-card {
+            width: 340px;
+            background: linear-gradient(145deg, #1a1a24, #0d0d12);
+            border: 2px solid var(--gold);
+            border-radius: 24px;
+            padding: 25px;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 215, 0, 0.2);
+            transition: transform 0.1s ease-out;
+            transform-style: preserve-3d;
+        }
+
+        .mog-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 22px;
+            background: linear-gradient(125deg, transparent 30%, rgba(255, 215, 0, 0.25) 50%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .avatar-frame {
+            width: 100%;
+            height: 240px;
+            background: radial-gradient(circle, #2a2a38 0%, #09090d 100%);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        /* Custom SVG Giga-Jawline Silhouette */
+        .jaw-svg {
+            width: 160px;
+            height: 160px;
+            filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.6));
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.9rem;
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        .stat-val {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* Long Explanation / Lore Section */
+        .lore-section {
+            max-width: 1000px;
+            margin: 80px auto;
+            padding: 0 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+            font-size: 2.4rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .lore-article {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            line-height: 1.85;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .lore-article h3 {
+            color: var(--neon-cyan);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lore-article p {
+            margin-bottom: 18px;
+            color: #dcdce6;
+        }
+
+        .lore-article p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* Fainting Incident Log */
+        .radar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .incident-card {
+            background: rgba(255, 0, 85, 0.06);
+            border-left: 4px solid var(--neon-pink);
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .incident-card h4 {
+            color: var(--neon-pink);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .incident-card p {
+            font-size: 0.95rem;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        /* Floating Faint Emoji Particles */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2rem;
+            z-index: 999;
+            animation: floatUp 1.6s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-180px) scale(1.4) rotate(25deg); opacity: 0; }
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 5%;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 850px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .mog-action-area {
+                justify-content: center;
+            }
+            .lore-article {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Breaking News Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker" id="tickerText">
+            ⚠️ BREAKING NEWS: NEPAL RED CROSS ISSUES HYDRATION ALERT AS SADISH WALKS OUTSIDE • 47 GIRLS FAINTED NEAR CHOWK DUE TO 120° GONIOMETER JAWLINE ANGLE • DOCTORS RECOMMEND WEARING WELDING GOGGLES BEFORE MAKING EYE CONTACT • ⚠️ BREAKING NEWS: NEPAL RED CROSS ISSUES HYDRATION ALERT AS SADISH WALKS OUTSIDE • 47 GIRLS FAINTED NEAR CHOWK DUE TO 120° GONIOMETER JAWLINE ANGLE • DOCTORS RECOMMEND WEARING WELDING GOGGLES BEFORE MAKING EYE CONTACT •
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">SADISH // MOG</div>
+        <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">नेपालीमा पढ्नुहोस् 🇳🇵</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div>
+            <div class="badge" id="heroBadge">⚠️ CLASS-S BIOLOGICAL HAZARD</div>
+            <h1 id="heroTitle">SADISH: THE SUPREME MOGGER</h1>
+            <p class="hero-sub" id="heroSub">
+                Scientifically proven to possess a jawline sharper than a Khukuri. Whenever Sadish enters a 50-meter radius, local gravity bends, Wi-Fi signals drop, and women immediately require Jeevan Jal (ORS).
+            </p>
+            <div class="mog-action-area">
+                <button class="mog-btn" id="mogBtn" onclick="triggerMog()">🤫🧏‍♂️ ACTIVATE JAWLINE FLEX</button>
+                <div class="faint-counter-box">
+                    <span id="counterLabel">CONFIRMED FAINTS TODAY</span>
+                    <strong id="faintCount">14,892</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3D Interactive Card -->
+        <div class="card-container">
+            <div class="mog-card" id="mogCard">
+                <div class="avatar-frame">
+                    <!-- Stylized Chad / Mogger Silhouette SVG -->
+                    <svg class="jaw-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FFF" />
+                                <stop offset="50%" stop-color="#FFD700" />
+                                <stop offset="100%" stop-color="#B8860B" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Gigachad Hair & Chiseled Head Silhouette -->
+                        <path d="M55 65 C55 30, 145 30, 145 65 L152 115 L125 165 L100 175 L75 165 L48 115 Z" stroke="url(#goldGrad)" stroke-width="5" fill="rgba(255,215,0,0.08)"/>
+                        <!-- Hunter Eyes -->
+                        <polygon points="68,85 90,88 85,94 68,91" fill="#00F0FF"/>
+                        <polygon points="132,85 110,88 115,94 132,91" fill="#00F0FF"/>
+                        <!-- Laser Sharp Jawline Highlight -->
+                        <polyline points="48,115 75,165 100,175 125,165 152,115" stroke="#FF0055" stroke-width="4" fill="none"/>
+                        <!-- Mewing Tongue Icon -->
+                        <text x="100" y="135" text-anchor="middle" fill="#FFD700" font-size="14" font-weight="bold">🤫🧏‍♂️</text>
+                    </svg>
+                    <div style="font-size: 0.75rem; color: var(--gold); letter-spacing: 2px; margin-top: 8px;">HUNTER EYES: ACTIVE</div>
+                </div>
+
+                <div class="stat-row">
+                    <span id="stat1Label">Jawline Sharpness</span>
+                    <span class="stat-val" id="stat1Val">99.9% (Cuts Glass)</span>
+                </div>
+                <div class="stat-row">
+                    <span id="stat2Label">Mewing Streak</span>
+                    <span class="stat-val" id="stat2Val">Since Birth (24/7)</span>
+                </div>
+                <div class="stat-row">
+                    <span id="stat3Label">Faint Radius</span>
+                    <span class="stat-val" id="stat3Val">500 Meters</span>
+                </div>
+                <div class="stat-row">
+                    <span id="stat4Label">Aura Level</span>
+                    <span class="stat-val" id="stat4Val">+999,999,999</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Long Detailed Lore Section -->
+    <section class="lore-section" id="loreContainer">
+        <!-- Populated dynamically via JS for seamless English / Nepali switching -->
+    </section>
+
+    <footer>
+        <p id="footerText">⚠️ DISCLAIMER: Do not look directly at Sadish without polarized sunglasses. Built for meme purposes only.</p>
+    </footer>
+
+    <script>
+        let currentLang = 'en';
+        let faintCounter = 14892;
+
+        // Content Dictionary (Extensive English & Nepali Lore)
+        const content = {
+            en: {
+                toggleBtn: "नेपालीमा पढ्नुहोस् 🇳🇵",
+                ticker: "⚠️ BREAKING NEWS: NEPAL RED CROSS ISSUES HYDRATION ALERT AS SADISH WALKS OUTSIDE • 47 GIRLS FAINTED NEAR CHOWK DUE TO 120° GONIOMETER JAWLINE ANGLE • DOCTORS RECOMMEND WEARING WELDING GOGGLES BEFORE MAKING EYE CONTACT • ⚠️ BREAKING NEWS: NEPAL RED CROSS ISSUES HYDRATION ALERT AS SADISH WALKS OUTSIDE •",
+                badge: "⚠️ CLASS-S BIOLOGICAL HAZARD",
+                title: "SADISH: THE SUPREME MOGGER",
+                sub: "Scientifically proven to possess a jawline sharper than a Khukuri. Whenever Sadish enters a 50-meter radius, local gravity bends, Wi-Fi signals drop, and women immediately require Jeevan Jal (ORS).",
+                mogBtn: "🤫🧏‍♂️ ACTIVATE JAWLINE FLEX",
+                counterLabel: "CONFIRMED FAINTS TODAY",
+                stat1Label: "Jawline Sharpness",
+                stat1Val: "99.9% (Cuts Glass)",
+                stat2Label: "Mewing Streak",
+                stat2Val: "Since Birth (24/7)",
+                stat3Label: "Faint Radius",
+                stat3Val: "500 Meters",
+                stat4Label: "Aura Level",
+                stat4Val: "+999,999,999",
+                footer: "⚠️ DISCLAIMER: Do not look directly at Sadish without polarized sunglasses. No actual human skulls were harmed in the making of this jawline.",
+                loreHTML: `
+                    <div class="section-header">
+                        <h2>THE COMPLETE SCIENTIFIC & HISTORICAL LORE OF SADISH</h2>
+                        <p style="color:#888;">An exhaustive investigation into why nobody can survive standing next to him.</p>
+                    </div>
+
+                    <article class="lore-article">
+                        <h3>🧬 Chapter 1: The Phenomenon of "Passive Mogging"</h3>
+                        <p>In the modern era of aesthetics, most mortals have to try hard to look good. They buy expensive skincare, fix their hair for two hours, and practice angles in the mirror. <span class="highlight">Sadish does none of this.</span> Sadish simply wakes up, breathes oxygen, and accidentally ruins the self-esteem of every man within a three-kilometer radius.</p>
+                        <p>When Sadish walks into a room, he doesn't just enter—he <em>dominates the frame rate</em>. Scientists studying Sadish discovered that his facial symmetry follows the Golden Ratio so strictly that mathematics professors use his passport photo to teach geometry. Even when Sadish is eating plain Dal Bhat with his hands, his forward maxillary growth and razor-sharp mandibular angle emit raw, unfiltered <span class="highlight">Sigma Aura</span>.</p>
+                    </article>
+
+                    <article class="lore-article">
+                        <h3>🚑 Chapter 2: Why Girls Faint Upon Visual Contact</h3>
+                        <p>Medical researchers at Tribhuvan Teaching Hospital were baffled when dozens of girls were admitted every afternoon suffering from sudden dizziness, weak knees, and dramatic fainting spells. Upon reviewing CCTV footage, the cause was undeniable: <span class="highlight">Sadish had briefly turned his head at a 45-degree angle.</span></p>
+                        <p>The human female brain is simply not evolved to process that level of bone structure all at once. The optic nerve becomes overloaded by his Hunter Eyes and chiseled cheekbones, triggering an immediate neurological shutdown—commonly known in medical journals as <em>"Sadish-Induced Syncope."</em> Pharmacies along his daily walking route now keep emergency stocks of Jeevan Jal (ORS) and cold water ready whenever he leaves his house.</p>
+                    </article>
+
+                    <article class="lore-article">
+                        <h3>🤫🧏‍♂️ Chapter 3: The Unbroken Mewing Streak</h3>
+                        <p>Rumors say Sadish didn't cry when he was born—he immediately pressed his tongue to the roof of his mouth and began mewing. While ordinary people speak in full sentences, Sadish communicates primarily through <span class="highlight">subtle eyebrow raises, silent nods, and devastating side-profiles</span> because breaking his mewing streak could release enough kinetic energy to shatter nearby windows.</p>
+                        <p>Even mirrors feel intimidated when Sadish looks into them. His jawline is so sharp that barbers refuse to shave his neck without wearing chainmail gloves, and wind currents literally split in half when hitting his chin, making him 40% more aerodynamic than a modern fighter jet.</p>
+                    </article>
+
+                    <div class="section-header" style="margin-top:60px;">
+                        <h2>📡 LIVE FAINTING INCIDENT REPORTS</h2>
+                    </div>
+                    <div class="radar-grid">
+                        <div class="incident-card">
+                            <h4>📍 INCIDENT #402 — LOCAL TEA SHOP</h4>
+                            <p>Sadish took off his sunglasses to blow on his hot milk tea. Three girls at the next table immediately collapsed onto the bench. Tea shop owner declared a 10-minute emergency break.</p>
+                        </div>
+                        <div class="incident-card">
+                            <h4>📍 INCIDENT #403 — PUBLIC BUS STOP</h4>
+                            <p>Sadish looked at his watch to check the time. The reflection from his jawline blinded a scooter rider, and 6 college girls fainted simultaneously in slow motion.</p>
+                        </div>
+                        <div class="incident-card">
+                            <h4>📍 INCIDENT #404 — WEDDING PARTY</h4>
+                            <p>Sadish showed up wearing a simple black kurta. The groom was completely forgotten, and the catering staff had to distribute glucose water instead of starters.</p>
+                        </div>
+                    </div>
+                `
+            },
+            np: {
+                toggleBtn: "Read in English 🇬🇧",
+                ticker: "⚠️ ताजा समाचार: सदिश घर बाहिर निस्किएपछि स्वास्थ्य मन्त्रालयद्वारा जीवनजल अलर्ट जारी • सदिशको धारिलो जलाइन (Jawline) देखेर चोकमा ४७ जना केटीहरू बेहोस • डाक्टरको सुझाव: सदिशलाई सिधै आँखा जुधाएर नहेर्नुहोला • ⚠️ ताजा समाचार: सदिश घर बाहिर निस्किएपछि स्वास्थ्य मन्त्रालयद्वारा जीवनजल अलर्ट जारी •",
+                badge: "⚠️ अति संवेदनशील ह्यान्डसम खतरा (CLASS-S)",
+                title: "सदिश: द सुप्रिम मोगर (THE MOGGER)",
+                sub: "सिरुपाते खुकुरी भन्दा धारिलो जलाइन (Jawline) भएका एकमात्र महापुरुष। सदिश ५० मिटर वरपर आउने बित्तिकै गुरुत्वाकर्षण बल हल्लिन्छ, वाइफाइ चल्न छोड्छ, र केटीहरू ठाउँको ठाउँ बेहोस भएर जीवनजल खोज्न थाल्छन्।",
+                mogBtn: "🤫🧏‍♂️ जलाइन फ्लेक्स (MOG) गर्नुहोस्",
+                counterLabel: "आज बेहोस भएका केटीहरूको संख्या",
+                stat1Label: "जलाइनको धार (Sharpness)",
+                stat1Val: "९९.९% (सिसा काट्ने)",
+                stat2Label: "म्युइङ (Mewing) रेकर्ड",
+                stat2Val: "जन्मेदेखि २४सै घण्टा",
+                stat3Label: "बेहोस पार्ने क्षेत्रफल",
+                stat3Val: "५०० मिटर वरिपरि",
+                stat4Label: "औरा लेभल (Aura)",
+                stat4Val: "+९९९,९९९,९९९",
+                footer: "⚠️ चेतावनी: कालो चस्मा नलगाई सदिशको अनुहारमा सिधै नहेर्नुहोला। यो वेबसाइट रमाइलो (Meme) को लागि मात्र बनाइएको हो।",
+                loreHTML: `
+                    <div class="section-header">
+                        <h2>सदिशको मोगिङ (MOGGING) र बेहोस काण्डको विस्तृत इतिहास</h2>
+                        <p style="color:#888;">किन कोही पनि केटा सदिशको छेउमा उभिन सक्दैनन् र किन केटीहरू देख्नेबित्तिकै ढल्छन्? पूरा वैज्ञानिक व्याख्या।</p>
+                    </div>
+
+                    <article class="lore-article">
+                        <h3>🧬 अध्याय १: के हो "सदिश इफेक्ट" (Passive Mogging)?</h3>
+                        <p>आजकलका केटाहरू राम्रो देखिन २ घण्टा ऐना अगाडि कपाल कोर्छन्, महँगो क्रिम घस्छन्, र फोटो खिच्दा अनेक पोज दिन्छन्। <span class="highlight">तर सदिशलाई यी कुनै कुराको आवश्यकता छैन।</span> सदिश बिहान उठेर सामान्य तरिकाले सास मात्र फेर्दा पनि ३ किलोमिटर वरपरका सबै केटाहरूको आत्मविश्वास (Self-esteem) चकनाचुर हुन्छ।</p>
+                        <p>जब सदिश कुनै कोठा वा चोकमा प्रवेश गर्छन्, त्यहाँको माहोल नै स्लो-मोसन (Slow-motion) मा चल्न थाल्छ। वैज्ञानिकहरूका अनुसार सदिशको अनुहारको बनावट यति परफेक्ट छ कि गणितका प्रोफेसरहरूले ज्यामिति (Geometry) पढाउन सदिशको नागरिकताको फोटो प्रयोग गर्छन्। सदिशले सामान्य दाल-भात खाँदा पनि उनको अनुहारबाट निस्कने <span class="highlight">सिग्मा औरा (Sigma Aura)</span> ले वरपरको बिजुली समेत चम्काइदिन्छ।</p>
+                    </article>
+
+                    <article class="lore-article">
+                        <h3>🚑 अध्याय २: सदिशलाई देख्नेबित्तिकै केटीहरू किन बेहोस हुन्छन्?</h3>
+                        <p>अस्पतालका डाक्टरहरू सुरुमा निकै अचम्ममा परेका थिए—हरेक दिन दिउँसो ३ बजेतिर दर्जनौं केटीहरू एक्कासि रिँगटा लागेर, घुँडा लुलो भएर बेहोस हुँदै इमर्जेन्सीमा आउन थाले। पछि चोकको सिसिटिभी (CCTV) फुटेज हेर्दा वास्तविकता पत्ता लाग्यो: <span class="highlight">सदिशले भर्खरै ४५ डिग्री कोणमा टाउको घुमाएर पछाडि हेरेका रहेछन्।</span></p>
+                        <p>मानव मस्तिष्कले एकैपटक यति धेरै ह्यान्डसमनेस र धारिलो जलाइन (Jawline) धान्न सक्दैन। सदिशको 'हन्टर आइज' (Hunter Eyes) मा आँखा जुध्ने बित्तिकै केटीहरूको दिमागको नसा ह्याङ हुन्छ, जसलाई चिकित्सा विज्ञानमा <em>"सदिश-इन्ड्युस्ड बेहोसी"</em> भनिन्छ। आजभोलि सदिश हिँड्ने बाटोका हरेक मेडिकल पसलहरूले सदिश घरबाट निस्कने समय पारेर बाहिरै <span class="highlight">जीवनजल र चिसो पानी</span>को स्टक राख्ने गरेका छन्।</p>
+                    </article>
+
+                    <article class="lore-article">
+                        <h3>🤫🧏‍♂️ अध्याय ३: नटुटेको म्युइङ (Mewing) तपस्या</h3>
+                        <p>किंवदन्ती अनुसार सदिश जन्मिँदा रोएनन्—उनले सिधै जिब्रो तालुमा टाँसेर 'म्युइङ' (Mewing) गर्न सुरु गरे। अरु मान्छेहरू गफ गर्न लामो-लामो वाक्य बोल्छन्, तर सदिश केवल <span class="highlight">आँखीभौं हल्लाएर, मुन्टो हल्लाएर र साइड-प्रोफाइल देखाएर</span> मात्र कुरा गर्छन्। किनकि यदि सदिशले मुख खोलेर म्युइङ तोडे भने, त्यहाँबाट निस्कने ऊर्जाले वरपरका घरका सिसा फुट्न सक्छन्।</p>
+                        <p>नाई (Barber) हरू पनि सदिशको दाह्री काट्न डराउँछन्, किनकि उनको जलाइन यति धारिलो छ कि ब्लेड नै उल्टो काटिन सक्छ। हावा पनि सदिशको चिउँडोमा ठोक्किएर दुई चिरा पर्छ।</p>
+                    </article>
+
+                    <div class="section-header" style="margin-top:60px;">
+                        <h2>📡 ताजा बेहोसी घटना विवरण (LIVE RADAR)</h2>
+                    </div>
+                    <div class="radar-grid">
+                        <div class="incident-card">
+                            <h4>📍 घटना #४०२ — चोकको चिया पसल</h4>
+                            <p>सदिशले कालो चस्मा खोलेर तातो चिया फुक्न मात्र के लागेका थिए, पल्लो टेबुलका ३ जना केटीहरू बेन्चमै ढले। साहुजीले तुरुन्तै चिया पसल १० मिनेटको लागि बन्द गरे।</p>
+                        </div>
+                        <div class="incident-card">
+                            <h4>📍 घटना #४०३ — बस स्टप</h4>
+                            <p>सदिशले समय हेर्न नाडीको घडी मात्र के हेरेका थिए, उनको जलाइनको चमकले स्कुटर चालकको आँखा तिरमिरायो र बस कुरिरहेका ६ जना केटीहरू एकैपटक बेहोस भए।</p>
+                        </div>
+                        <div class="incident-card">
+                            <h4>📍 घटना #४०४ — बिहेको पार्टी</h4>
+                            <p>सदिश सामान्य कालो कुर्ता लगाएर बिहेमा पुगेका थिए। सबैले बेहुला को हो भन्ने नै बिर्सिए, र क्याटरिङवालाले स्टार्टरको सट्टा सबैलाई ग्लुकोज पानी बाँड्नुपर्‍यो।</p>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        // Initialize Lore
+        document.getElementById('loreContainer').innerHTML = content.en.loreHTML;
+
+        // Toggle Language Function
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'np' : 'en';
+            const data = content[currentLang];
+
+            document.getElementById('langToggle').innerText = data.toggleBtn;
+            document.getElementById('tickerText').innerText = data.ticker;
+            document.getElementById('heroBadge').innerText = data.badge;
+            document.getElementById('heroTitle').innerText = data.title;
+            document.getElementById('heroSub').innerText = data.sub;
+            document.getElementById('mogBtn').innerText = data.mogBtn;
+            document.getElementById('counterLabel').innerText = data.counterLabel;
+            document.getElementById('stat1Label').innerText = data.stat1Label;
+            document.getElementById('stat1Val').innerText = data.stat1Val;
+            document.getElementById('stat2Label').innerText = data.stat2Label;
+            document.getElementById('stat2Val').innerText = data.stat2Val;
+            document.getElementById('stat3Label').innerText = data.stat3Label;
+            document.getElementById('stat3Val').innerText = data.stat3Val;
+            document.getElementById('stat4Label').innerText = data.stat4Label;
+            document.getElementById('stat4Val').innerText = data.stat4Val;
+            document.getElementById('footerText').innerText = data.footer;
+            document.getElementById('loreContainer').innerHTML = data.loreHTML;
+        }
+
+        // Synthesized Bass Boom + Sigma Chime (No external audio files needed!)
+        function playMogSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Deep Vine-Boom Bass Drop
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(140, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(32, ctx.currentTime + 0.55);
+                
+                gain.gain.setValueAtTime(0.9, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.6);
+                
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.6);
+
+                // Sparkle/Aura Shimmer
+                const chime = ctx.createOscillator();
+                const chimeGain = ctx.createGain();
+                chime.type = 'triangle';
+                chime.frequency.setValueAtTime(880, ctx.currentTime);
+                chime.frequency.exponentialRampToValueAtTime(1760, ctx.currentTime + 0.3);
+                chimeGain.gain.setValueAtTime(0.15, ctx.currentTime);
+                chimeGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+
+                chime.connect(chimeGain);
+                chimeGain.connect(ctx.destination);
+                chime.start();
+                chime.stop(ctx.currentTime + 0.35);
+            } catch (e) {
+                // Audio context fallback if blocked
+            }
+        }
+
+        // Trigger Mog Action (Shake + Counter + Emoji Burst + Sound)
+        function triggerMog() {
+            playMogSound();
+
+            // Screen Shake
+            document.body.classList.remove('shake-active');
+            void document.body.offsetWidth; // trigger reflow
+            document.body.classList.add('shake-active');
+
+            // Increment Counter dramatically
+            const jump = Math.floor(Math.random() * 45) + 15;
+            faintCounter += jump;
+            document.getElementById('faintCount').innerText = faintCounter.toLocaleString();
+
+            // Spawn Fainting & Mewing Emojis
+            const emojis = ['😵‍💫', '🚑', '🤫', '🧏‍♂️', '💫', '🥵', '🗿'];
+            for (let i = 0; i < 12; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                p.style.left = (Math.random() * 80 + 10) + 'vw';
+                p.style.top = (Math.random() * 50 + 30) + 'vh';
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 1600);
+            }
+        }
+
+        // 3D Tilt Effect on the Mogger Card
+        const card = document.getElementById('mogCard');
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerWidth < 850) return;
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 28;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 28;
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+    </script>
+</body>
+</html>
